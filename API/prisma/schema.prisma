@@ -1,0 +1,56 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model group {
+  groupId Int @id @default(autoincrement())
+  name String @unique
+  defaultColor String
+  active Boolean @default(true)
+
+  events event[]
+  auth   auth[]
+}
+
+model event {
+  eventId Int @id @default(autoincrement())
+  groupId Int
+  group group @relation(references: [groupId], fields: [groupId])
+
+  allDay Boolean @default(false)
+
+  rrule String? // rrule is not a typo, it's the name of the library that reads this string
+
+  title String
+  start DateTime
+  end DateTime?
+  description String?
+
+  recurrenceCancellations recurrenceCancellation[]
+}
+
+model recurrenceCancellation {
+  recurrenceCancellationId Int @id @default(autoincrement())
+  date DateTime
+  eventId Int
+  event event @relation(references: [eventId], fields: [eventId])
+}
+
+model auth {
+  authId Int @id @default(autoincrement())
+  hash String
+  groupId Int?
+  admin Boolean @default(false)
+  active Boolean @default(true)
+  group group? @relation(references: [groupId], fields: [groupId])
+}

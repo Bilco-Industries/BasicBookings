@@ -1,0 +1,26 @@
+{
+  "type": "module",
+  "scripts": {
+    "dev": "npx tsx ./src/index.ts",
+    "createGroup": "tsx ./scripts/index.ts createGroup",
+    "addLogin": "tsx ./scripts/index.ts addLogin"
+  },
+  "dependencies": {
+    "@inquirer/prompts": "^8.5.2",
+    "@prisma/adapter-better-sqlite3": "^7.9.1",
+    "@prisma/client": "^7.9.1",
+    "argon2": "^0.45.1",
+    "dayjs": "^1.11.21",
+    "express": "^5.2.1",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.1.2",
+    "dotenv": "^17.4.2",
+    "prisma": "^7.9.1",
+    "tsx": "^4.23.10",
+    "typescript": "^7.0.2"
+  }
+}
